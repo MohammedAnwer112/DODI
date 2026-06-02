@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترحيب حار جداً</title>
+    <style>
+        /* إعادة تعيين وتنسيق الخلفية العام */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0d11;
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* إضافة لمسة إضاءة خفيفة في الخلفية (Glow Effect) */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 46, 99, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            text-align: center;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        /* تنسيق الكلمة الكبيرة مع تأثير ظهور متدرج وحركة نبض خفيفة */
+        .welcome-text {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(45deg, #ff2e63, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, pulse 3s ease-in-out infinite 1s;
+        }
+
+        /* زر الطقطقة الهرّاب */
+        .action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: #a0a0ab;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease, left 0.1s ease, top 0.1s ease;
+            position: relative;
+            outline: none;
+        }
+
+        .action-btn:hover {
+            background: #ff2e63;
+            color: #fff;
+            border-color: #ff2e63;
+            box-shadow: 0 0 20px rgba(255, 46, 99, 0.4);
+        }
+
+        /* حركات الـ Animation */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="welcome-text">همداكككككككك</h1>
+        
+        <button class="action-btn" id="runaway-btn">آسف 😢</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('runaway-btn');
+
+        // دالة تجعل الزر يهرب عند اقتراب الماوس (للكمبيوتر)
+        function escapeButton() {
+            // حساب أبعاد عشوائية تضمن بقاء الزر داخل الشاشة
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 40) + 20;
+            
+            btn.style.position = 'absolute';
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        }
+
+        btn.addEventListener('mouseover', escapeButton);
+        
+        // للموبايل: يهرب عند اللمس
+        btn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // يمنع النقر الافتراضي
+            escapeButton();
+        });
+    </script>
+
+</body>
+</html>
